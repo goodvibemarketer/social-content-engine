@@ -15,6 +15,7 @@ This skill operates strictly within the context of a professional design ecosyst
 
 1. **Token Detection:** Prioritize reading the local project's active `design.md` file or the workspace's default Claude Design System settings. Map all visual elements (backgrounds, containers, borders) to standard system tokens (e.g., `--color-primary`, `--radius-card`) rather than hardcoding static hex values.
 2. **Fallback Trigger:** If no existing design tokens, CSS variables, or component definitions are detected in the environment, **halt generation immediately** and prompt the user: *"Please specify a target brand URL or upload your design system tokens to proceed."*
+3. **The source is the brand.** When the graphic is for the organisation that published the source (their report, their article), that document is the design system: sample its colours, use its typeface or the closest one installed, and take the logo from the file itself. If a different design system is active in the session, ask which brand to use before designing.
 
 ## Adaptive Footer Logic
 Every infographic must feature a dedicated footer section that anchors the content. Dynamically adapt the footer layout to one of the following two contexts based on the user's target distribution channel:
@@ -39,7 +40,7 @@ AI engines naturally default to highly predictable layouts, identical grids, and
 ## Content craft
 - **Compress hard.** Headers are noun phrases, not sentences. Body lines stay under ~12 words. Cut every word that doesn't change meaning.
 - **Extract, then sequence.** Pull the key points, then order them by the reading path you chose — don't preserve the source's order by default.
-- **Group, don't scatter.** Aim for 3–6 sections; more than ~8 distinct blocks is too dense for one image.
+- **Group, don't scatter.** One hero and at most two supporting blocks. See **One story, told well** for the budget.
 - **Lead with the payoff.** Put the takeaway near the top; supporting detail flows below it.
 
 ## Visual approach (Token-Driven)
@@ -103,6 +104,27 @@ Chart rules: label values directly on the chart (no legends unless unavoidable);
 
 **Every visual has to say something.** Before drawing it, write one sentence saying what it shows, as a stranger would put it ("most firms grew", "larger firms ask for more up front"). If the honest sentence is "there are 50 dots", it's decoration: use the chart the table points to, or the big number on its own. The hero holds the one number or idea that matters, with nothing busy next to it; lists and supporting detail go lower down.
 
+## One story, told well
+
+A graphic that covers everything teaches nothing. Pick the one lesson, cut the rest, and let the reader leave with a single thing they can repeat.
+
+- **The headline is the lesson, not a finding.** "More than half of X want Y. Only 21% have it" reports a number. "X are ready for a seat at the table. Make it a formal one" tells the reader what to conclude or do. Write the lesson first; the finding becomes its evidence.
+- **Long source, one idea.** A report, a study or a long article holds several good graphics. Make one of them. List what you are leaving out before you design, and leave it out even when the numbers are good. Offer the rest as separate graphics.
+- **Build it as an argument.** Claim (the headline), evidence (the hero, with one or two numbers), why it matters (one line), what to do (up to three short items). A block that is none of these is cut.
+- **Budget.** One hero, at most two supporting blocks, about 80 words on the canvas (footer aside), and no more than three headline numbers (the values on a chart aside). Over budget means two stories: cut, don't shrink.
+- **Say each number once.** The hero figure appears in one place. Not in the headline, again as a big numeral and again as a chart.
+- **Weight follows importance.** The heaviest thing on the canvas is the hero. No filled band or bright panel lower down that pulls the eye past it. Two accent colours at most, each with one meaning (for example: today, and the goal). Separate sections with space or a thin rule, not boxes.
+
+## If it will be animated
+
+When the graphic will also become a GIF in which the picture comes alive (the infographic-animator Skill's loop mode), design for that from the start. A layout made of charts and text can only be revealed; it can't act.
+
+- **Pick a hero that can act out the lesson.** Something that moves to where it belongs, opens, fills or connects: a chair pulled up to a table, a door opening, a gauge filling. If nothing in the picture can perform the idea, plan for a build animation instead.
+- **Draw the resting pose.** The static PNG is the first frame of the loop, so draw the moment that tells the story standing still (the chair waiting outside the open place).
+- **Make the moving parts addressable.** Each one in its own `<g>` with a class and no `transform` attribute of its own. Draw both states of anything that swaps (door open, door closed), with the second hidden by `opacity:0`.
+- **Words never ride on moving parts.** Put each label where it can stay put and still names its thing in every frame.
+- **Only motion that says something.** One main action and one or two echoes of it. Things with no reason to move stay still: no idle wobble on people or objects to add life.
+
 ## Lessons from real briefs
 
 - **Explain, don't just point.** If the subject is a concept, method or framework, the graphic has to say what it is, how it works and what to do about it, not only why it matters. Test: would someone who has never heard the term understand it from the graphic alone?
@@ -143,6 +165,9 @@ If Playwright is unavailable, fall back to building the canvas directly with Pil
 **Always keep the HTML next to the PNG.** Save the source as `<name>.html` beside `<name>.png` (e.g. `infographic.html` and `infographic.png`) and deliver both. Make it self-contained: embed fonts and images as data URIs, or reference them with paths relative to the HTML file, never absolute paths from this machine. Give each block a clear class name (`.headline`, `.hero`, `.chart`, `.cta`, `.footer`, and so on). The HTML is what lets the graphic be fixed and re-rendered later, or turned into an animated GIF with the infographic-animator Skill (Step 4b of the content engine). A PNG-only infographic can still be animated, but only with simple section fades.
 
 ## Before you finish — self-audit
+- One story: can you say the lesson in one sentence, and does every block serve it? Count them: one hero, two supporting blocks at most, about 80 words, three headline numbers at most, two accent colours at most, each number shown once.
+- Is the hero the heaviest thing on the canvas, with nothing lower down pulling the eye past it?
+- If it will be animated as a loop: can the hero act out the lesson, is each moving part in its own classed group, and do the words stay put?
 - Concept or method: does it say what the thing is and how it works, not just why it matters?
 - Does any part look like a template (a slogan headline, a dot grid with stat boxes, lots of small blocks)? Is every word of the headline claim in the source?
 - Did you verify if a `design.md` or system layout token profile was active?
